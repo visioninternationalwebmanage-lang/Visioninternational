@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from 'react'
-import { supabase } from '../lib/supabase'
+import { supabase, uploadProductImage } from '../lib/supabase'
 
 const emptyForm = { name: '', description: '', short_description: '', price: '', category: '', image_url: '', stock: '', sku: '', featured: false }
 
@@ -13,6 +13,8 @@ export default function Admin() {
   const [msg, setMsg] = useState('')
   const [msgType, setMsgType] = useState('info')
   const [editingId, setEditingId] = useState(null)
+  const [uploading, setUploading] = useState(false)
+  const [uploadError, setUploadError] = useState('')
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => setSession(session))
@@ -48,6 +50,23 @@ export default function Admin() {
     else { setMsg(''); setMsgType('info') }
   }
 
+  async function handleImageUpload(e) {
+    const file = e.target.files?.[0]
+    if (!file) return
+    if (!file.type.startsWith('image/')) { setUploadError('Please select an image file'); return }
+    if (file.size > 5 * 1024 * 1024) { setUploadError('Image must be under 5MB'); return }
+    setUploadError('')
+    setUploading(true)
+    try {
+      const url = await uploadProductImage(file)
+      setForm(prev => ({ ...prev, image_url: url }))
+    } catch (err) {
+      setUploadError(err.message || 'Upload failed')
+    } finally {
+      setUploading(false)
+    }
+  }
+
   async function saveProduct() {
     if (!form.name) { setMsg('Product name is required'); setMsgType('error'); return }
     const payload = {
@@ -77,7 +96,11 @@ export default function Admin() {
 
   function editProduct(p) {
     setEditingId(p.id)
-    setForm({ name: p.name || '', description: p.description || '', short_description: p.short_description || '', price: p.price ?? '', category: p.category || '', image_url: p.image_url || '', stock: p.stock ?? '', sku: p.sku || '', featured: !!p.featured })
+    setForm({
+      name: p.name || '', description: p.description || '', short_description: p.short_description || '',
+      price: p.price ?? '', category: p.category || '', image_url: p.image_url || '',
+      stock: p.stock ?? '', sku: p.sku || '', featured: !!p.featured
+    })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -158,7 +181,23 @@ export default function Admin() {
           <input placeholder="Price (?)" value={form.price} onChange={e => setForm({ ...form, price: e.target.value })} />
           <input placeholder="Stock quantity" value={form.stock} onChange={e => setForm({ ...form, stock: e.target.value })} />
           <input placeholder="SKU" value={form.sku} onChange={e => setForm({ ...form, sku: e.target.value })} />
-          <input placeholder="Image URL" value={form.image_url} onChange={e => setForm({ ...form, image_url: e.target.value })} />
+
+          {/* Image upload */}
+          <div style={{ gridColumn: '1 / -1' }}>
+            <label style={{ fontSize: 13, fontWeight: 600, display: 'block', marginBottom: 6 }}>Product Image</label>
+            <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+              {form.image_url && (
+                <img src={form.image_url} alt="preview" style={{ width: 80, height: 80, objectFit: 'cover', borderRadius: 8, border: '1px solid #e3eaf2' }} />
+              )}
+              <input type="file" accept="image/*" onChange={handleImageUpload} disabled={uploading} style={{ maxWidth: 320 }} />
+              {uploading && <span style={{ fontSize: 13, color: '#1f6feb' }}>Uploading...</span>}
+              {form.image_url && (
+                <button type="button" className="btn btn-secondary btn-sm" onClick={() => setForm({ ...form, image_url: '' })}>Remove</button>
+              )}
+            </div>
+            {uploadError && <div style={{ color: '#c62828', fontSize: 13, marginTop: 6 }}>{uploadError}</div>}
+          </div>
+
           <input placeholder="Short description" value={form.short_description} onChange={e => setForm({ ...form, short_description: e.target.value })} style={{ gridColumn: '1 / -1' }} />
           <textarea placeholder="Full description" rows={3} value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} style={{ gridColumn: '1 / -1' }} />
           <label style={{ display: 'flex', alignItems: 'center', gap: 8, gridColumn: '1 / -1', fontSize: 14 }}>
