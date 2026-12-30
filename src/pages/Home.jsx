@@ -107,12 +107,12 @@ export default function Home() {
 
       {/* ABOUT + VISION / MISSION / VALUE */}
       <section style={{ maxWidth: 1200, margin: '0 auto', padding: '72px 24px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48, alignItems: 'center' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48, alignItems: 'center', className: 'grid-2' }}>
           <div>
             <div style={{ fontSize: 13, color: '#1f6feb', fontWeight: 700, letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 10 }}>About Us</div>
             <h2 style={{ fontSize: 34, margin: '0 0 18px', lineHeight: 1.2 }}>A trusted partner for Marine, Industrial & Energy operations worldwide</h2>
             <p style={{ fontSize: 15, lineHeight: 1.8, color: '#3a4a5c', margin: 0 }}>
-              Integrated solutions across the Marine, Industrial and Energy sectors — delivering equipment, repairs and maintenance you can rely on.
+              Integrated solutions across the Marine, Industrial and Energy sectors â€” delivering equipment, repairs and maintenance you can rely on.
             </p>
             <p style={{ fontSize: 15, lineHeight: 1.8, color: '#3a4a5c' }}>
               Our mission is to be a trusted partner for businesses worldwide ? ensuring performance, durability and innovation at every stage.
@@ -141,7 +141,7 @@ export default function Home() {
             <div style={{ fontSize: 13, color: '#1f6feb', fontWeight: 700, letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 10 }}>Our Solutions</div>
             <h2 style={{ fontSize: 32, margin: 0 }}>Integrated services, one partner</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 24 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 24, className: 'grid-3' }}>
             {SOLUTIONS.map(s => (
               <div key={s.title} className="card" style={{ padding: 28 }}>
                 <div style={{ fontSize: 40, marginBottom: 14 }}>{s.icon}</div>
@@ -203,7 +203,7 @@ export default function Home() {
             <div style={{ fontSize: 13, opacity: .85, fontWeight: 700, letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 10 }}>Why Choose Us</div>
             <h2 style={{ fontSize: 32, margin: 0 }}>Reliable. Responsive. Global.</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 28 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 28, className: 'grid-4' }}>
             {[
               { t: 'Global Supply Chain', d: 'Global sourcing and delivery.' },
               { t: 'Technical Expertise', d: 'Decades of engine, hydraulic & automation expertise.' },
@@ -227,7 +227,7 @@ export default function Home() {
         </div>
 
         {/* 2-column grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0,1fr))', gap: 24 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0,1fr))', gap: 24, className: 'grid-2' }}>
           {[
             { name: 'Marine', img: '/serve-images/serve-1.webp', desc: 'Shipping, offshore, ports, shipyards.' },
             { name: 'Oil & Gas', img: '/serve-images/serve-2.webp', desc: 'Refineries, rigs, pipelines, platforms.' },
